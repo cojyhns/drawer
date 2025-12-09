@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:test1/drawer.dart';
+
 void main() {
   runApp(MyApp());
 }
@@ -27,35 +29,12 @@ class _ColorChangeState extends State<ColorChange> {
       _color = _color == Colors.yellow ? Colors.blue : Colors.yellow;
       _bgColor = _bgColor == Colors.white ? Colors.black : Colors.white;
     });
-    @override
-    Widget build(BuildContext context) {
-      return const Placeholder();
-    }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      drawer: Drawer(
-        child: ListView(
-          padding: EdgeInsets.zero,
-          children: const <Widget>[
-            DrawerHeader(
-              decoration: BoxDecoration(color: Colors.blue),
-              child: Text(
-                'Drawer Header',
-                style: TextStyle(color: Colors.white, fontSize: 24),
-              ),
-            ),
-            ListTile(leading: Icon(Icons.message), title: Text('Messages')),
-            ListTile(
-              leading: Icon(Icons.account_circle),
-              title: Text('Profile'),
-            ),
-            ListTile(leading: Icon(Icons.settings), title: Text('Settings')),
-          ],
-        ),
-      ),
+      drawer: DrawerFunc(),
       backgroundColor: _bgColor,
       appBar: AppBar(title: const Text('Change Color')),
       body: Center(
@@ -70,7 +49,7 @@ class _ColorChangeState extends State<ColorChange> {
           child: Text(
             'TRY',
             style: TextStyle(
-              color: Colors.white,
+              color: Colors.black,
               fontWeight: FontWeight.bold,
               fontSize: 24,
             ),
@@ -78,7 +57,6 @@ class _ColorChangeState extends State<ColorChange> {
           ),
         ),
       ),
-
       floatingActionButton: FloatingActionButton(
         onPressed: _changeColor,
         child: const Icon(Icons.color_lens),
